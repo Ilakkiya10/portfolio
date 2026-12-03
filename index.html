@@ -98,6 +98,7 @@ ul.points li::before{content:"";position:absolute;left:0;top:.62em;width:10px;he
 .card h3{font-size:22px}
 .card p{margin:0}
 .card .label{margin-bottom:2px}
+.card .chips{margin-top:4px}.card .chips span{font-size:12.5px;padding:3px 9px}
 .card a{margin-top:auto;font:500 14px var(--mono);text-decoration:none}
 
 /* leadership */
@@ -154,6 +155,7 @@ footer{padding-block:28px;color:var(--muted);font-size:13px;border-top:1px solid
     <ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -204,11 +206,12 @@ footer{padding-block:28px;color:var(--muted);font-size:13px;border-top:1px solid
         <p class="sub">A dashboard wireframing SaaS for analysts and BI teams.</p>
         <ul class="points">
           <li><b>Built it from zero.</b> As the sole frontend developer in its early years, I designed the architecture and the core editor.</li>
-          <li><b>Live Collaboration.</b> Led real-time multi-user editing and template collaboration.</li>
-          <li><b>GenAI "Create with AI".</b> Worked with the AI team to define dashboard logic and architecture for model training.</li>
-          <li><b>Enterprise plan.</b> Drove pricing changes, enterprise onboarding and the "Connect with Sales" journey.</li>
-          <li><b>Codebase health.</b> Led the TypeScript and Redux Toolkit migrations, and improved Core Web Vitals with code splitting and a design system.</li>
-          <li><b>Data viz and security.</b> Geomaps with drill-down, Power BI and Tableau export, SSO, PII encryption and accessibility.</li>
+          <li><b>Live Collaboration.</b> Led real-time multi-user editing and template collaboration, with shared state in Zustand over WebSockets.</li>
+          <li><b>AI dashboard generation.</b> Explained the dashboard architecture to the AI team, defined the schema and generation logic, and supported model training so the model produces editable wireframes from prompts.</li>
+          <li><b>The whole pricing model.</b> Owned it from launch: pricing plans, Stripe payments, plan changes, and later the Enterprise plan with onboarding and "Connect with Sales".</li>
+          <li><b>New visuals and customisation.</b> Built charts with Chart.js, Nivo and TanStack Table, drill-down geomaps, and researched and prototyped new visuals and advanced formatting options.</li>
+          <li><b>Codebase health.</b> Led the TypeScript and Redux Toolkit migrations, revamped the entire UI, upgraded React, Next.js and Node.js, and improved Core Web Vitals.</li>
+          <li><b>Close to users.</b> When autosave failed for some users, I got on calls with them, ran regression tests, found the root cause and shipped the fix.</li>
         </ul>
         <a class="link" href="https://www.mokkup.ai/">mokkup.ai ↗</a>
       </div>
@@ -237,22 +240,51 @@ footer{padding-block:28px;color:var(--muted);font-size:13px;border-top:1px solid
   <section id="leadership">
     <div class="head"><h2>How I lead</h2><span class="label">Team of 8</span></div>
     <div class="lead">
-      <div><h3>Mentoring</h3><p>Ongoing guidance, code reviews and unblocking for a team of eight frontend engineers.</p></div>
-      <div><h3>Hiring</h3><p>Run technical interviews and help make hiring decisions.</p></div>
-      <div><h3>Planning</h3><p>Allocate people across projects and plan sprints so work ships on time.</p></div>
-      <div><h3>Partnering</h3><p>Work with product, AI, BI, design and operations teams to turn unclear requirements into clear plans.</p></div>
+      <div><h3>Mentoring &amp; hiring</h3><p>Guide and unblock a team of eight frontend developers, and run technical interviews for hiring.</p></div>
+      <div><h3>Prioritising for impact</h3><p>Balance high-value customer features with planned tech-debt work, and say no to low-value distractions.</p></div>
+      <div><h3>Staying hands-on</h3><p>Architect and build core features, and lead system design, architecture discussions and code reviews.</p></div>
+      <div><h3>Engineering with AI</h3><p>Use AI coding tools like Claude daily and help the team use them thoughtfully to raise quality and speed.</p></div>
+      <div><h3>Owning delivery</h3><p>Plan sprints and milestones, and ship releases like the pricing model, Enterprise plan and GAfix on time.</p></div>
+      <div><h3>Working across teams</h3><p>Coordinate with product, AI, BI, design, backend and operations on dependencies, risks and release plans.</p></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="head"><h2>Personal projects</h2><span class="label">Backend, AI &amp; cloud</span></div>
+    <div class="grid3">
+      <article class="card">
+        <span class="label">AI · RAG</span>
+        <h3>InterviewMirror</h3>
+        <p>An AI mock interviewer. It embeds your resume and a job description in pgvector, asks Claude for tailored questions, and scores spoken answers on a rubric with cited evidence.</p>
+        <div class="chips"><span>Django</span><span>PostgreSQL + pgvector</span><span>Claude</span><span>React + TS</span><span>AWS S3</span></div>
+        <a href="https://github.com/ilakkiya10/interview-mirror">View on GitHub ↗</a>
+      </article>
+      <article class="card">
+        <span class="label">Full stack · DSA</span>
+        <h3>TripSplit</h3>
+        <p>Group expenses with AI receipt scanning. Claude Vision turns a receipt photo into line items, and a heap-based minimum cash flow algorithm settles everyone in fewer transfers.</p>
+        <div class="chips"><span>Django</span><span>PostgreSQL</span><span>Claude Vision</span><span>React + TS</span><span>AWS S3</span></div>
+        <a href="https://github.com/ilakkiya10/trip-split">View on GitHub ↗</a>
+      </article>
+      <article class="card">
+        <span class="label">Serverless · Accessibility</span>
+        <h3>A11y Doctor</h3>
+        <p>An accessibility and Web Vitals checker. A Playwright and axe-core scanner on AWS Lambda audits any URL, and Claude suggests before-and-after code fixes.</p>
+        <div class="chips"><span>AWS Lambda</span><span>Playwright</span><span>axe-core</span><span>Django</span><span>Claude</span></div>
+        <a href="https://github.com/ilakkiya10/a11y-doctor">View on GitHub ↗</a>
+      </article>
     </div>
   </section>
 
   <section id="skills">
     <div class="head"><h2>Toolkit</h2><span class="label">What I work with</span></div>
     <div class="skills">
-      <div><h3>Frontend</h3><div class="chips"><span>React.js</span><span>Next.js</span><span>TypeScript</span><span>JavaScript</span><span>Redux Toolkit</span><span>WebSocket</span></div></div>
-      <div><h3>Performance &amp; architecture</h3><div class="chips"><span>Core Web Vitals</span><span>Code splitting</span><span>Design systems</span><span>Component architecture</span></div></div>
-      <div><h3>Styling &amp; UI</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>Tailwind CSS</span><span>Webflow</span><span>Accessibility (WCAG)</span></div></div>
-      <div><h3>AI &amp; backend</h3><div class="chips"><span>Claude</span><span>GenAI integration</span><span>Python</span><span>REST APIs</span><span>Stripe</span></div></div>
-      <div><h3>DevOps &amp; tools</h3><div class="chips"><span>Git &amp; GitHub</span><span>GitHub Actions</span><span>CI/CD</span><span>Deployment</span><span>Figma</span></div></div>
-      <div><h3>Security, SEO &amp; analytics</h3><div class="chips"><span>SSO / OAuth</span><span>PII encryption</span><span>GA4</span><span>UTM tracking</span><span>Schema Markup</span></div></div>
+      <div><h3>Frontend</h3><div class="chips"><span>React.js</span><span>Next.js</span><span>TypeScript</span><span>JavaScript</span><span>Redux Toolkit</span><span>Zustand</span><span>React Router</span><span>React Hook Form</span></div></div>
+      <div><h3>Data visualization</h3><div class="chips"><span>Chart.js</span><span>Nivo</span><span>TanStack Table</span><span>Geomaps</span><span>Power BI &amp; Tableau export</span></div></div>
+      <div><h3>Performance &amp; UI</h3><div class="chips"><span>Core Web Vitals</span><span>Code splitting</span><span>Design systems</span><span>Tailwind CSS</span><span>Accessibility (WCAG)</span></div></div>
+      <div><h3>Backend &amp; AI</h3><div class="chips"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>REST APIs</span><span>Claude</span><span>RAG &amp; LLMs</span></div></div>
+      <div><h3>Cloud &amp; DevOps</h3><div class="chips"><span>AWS S3</span><span>CloudFront</span><span>Amplify</span><span>EC2</span><span>Lambda</span><span>GitHub Actions</span><span>CI/CD</span></div></div>
+      <div><h3>Security, analytics &amp; CS</h3><div class="chips"><span>SSO / OAuth</span><span>PII encryption</span><span>GA4</span><span>SEO</span><span>DSA</span><span>OOP</span></div></div>
     </div>
   </section>
 
